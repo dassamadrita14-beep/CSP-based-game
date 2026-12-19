@@ -27,6 +27,10 @@ python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
+## Play Online
+
+Play the deployed game: [Find the Culprit](https://csp-based-game-49vhmwypkdptwepcr8cv6n.streamlit.app/).
+
 ## Deploy to Streamlit Community Cloud
 
 1. Push the project to GitHub.
