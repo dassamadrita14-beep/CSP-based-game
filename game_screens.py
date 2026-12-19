@@ -29,7 +29,8 @@ from puzzle import make_puzzle
 
 def screen_title():
     st.markdown(
-        '<div class="hero"><div class="magnifier">🔍</div>'
+        '<div class="hero"><div class="eyebrow">BLACKWOOD MANOR · CASE FILE 001</div>'
+        '<div class="magnifier">🔍</div>'
         '<div class="game-title">FIND THE CULPRIT</div>'
         '<div class="tagline">A mystery puzzle solved with logic &mdash; '
         "powered by a Constraint Satisfaction solver</div></div>",
@@ -46,6 +47,7 @@ def screen_title():
     _, middle, _ = st.columns([1, 1.6, 1])
     with middle:
         st.checkbox("Hard mode (no solver board)", key="hard_ui")
+        st.caption("Solve the case using clues, logic, and the evidence board.")
         st.button(
             "▶  Start the game",
             key="start",
@@ -168,6 +170,8 @@ def screen_play():
         "Attempts left",
         "❤️" * (3 - state.wrong) + "🖤" * state.wrong,
     )
+    st.progress(state.revealed / clue_count)
+    st.caption(f"Evidence collected: {state.revealed} of {clue_count} clues")
 
     if state.msg:
         message_type, message = state.msg
@@ -186,14 +190,14 @@ def screen_play():
 
     clue_button, board_button, giveup_button = st.columns(3)
     clue_button.button(
-        "➕ Reveal next clue (−10)",
+        "＋ Reveal clue · −10",
         key="btn_clue",
         on_click=act_clue,
         disabled=state.revealed >= clue_count,
     )
     if not state.hard:
         board_button.button(
-            "🧠 Ask the CSP solver (−5)",
+            "🧠 Solver board · −5",
             key="btn_board",
             on_click=act_board,
         )
@@ -210,49 +214,52 @@ def screen_play():
                 "A new clue was revealed since the last solver run. "
                 "Ask the solver again to update."
             )
-        columns = st.columns(5)
-        for column, name in zip(columns, SUSPECTS):
-            row = state.board["rows"][name]
-            cleared = not row["culprit"]
-            status = (
-                '<span class="status-clear">✅ Cleared</span>'
-                if cleared
-                else '<span class="status-ok">❓ Suspect</span>'
-            )
-            body = (
-                f'{char_img(name, 110, gray=cleared)}<div class="nm">{name}</div>'
-                f"{status}<div class=\"row-label\">📍 possible locations</div>"
-                f'{_chips(row["loc"], lambda value: LOC_EMOJI[value])}'
-                '<div class="row-label">🎭 possible motives</div>'
-                f'{_chips(row["mot"], lambda value: MOT_EMOJI[value])}'
-                '<div class="row-label">👜 possible bags</div>'
-                f'{_chips(row["item"], lambda value: bag_img(value, 18))}'
-            )
-            with column:
-                st.markdown(
-                    f'<div class="card">{body}</div>',
-                    unsafe_allow_html=True,
+        for start in range(0, len(SUSPECTS), 3):
+            columns = st.columns(3)
+            for column, name in zip(columns, SUSPECTS[start : start + 3]):
+                row = state.board["rows"][name]
+                cleared = not row["culprit"]
+                status = (
+                    '<span class="status-clear">✅ Cleared</span>'
+                    if cleared
+                    else '<span class="status-ok">❓ Suspect</span>'
                 )
+                body = (
+                    f'{char_img(name, 110, gray=cleared)}<div class="nm">{name}</div>'
+                    f"{status}<div class=\"row-label\">📍 possible locations</div>"
+                    f'{_chips(row["loc"], lambda value: LOC_EMOJI[value])}'
+                    '<div class="row-label">🎭 possible motives</div>'
+                    f'{_chips(row["mot"], lambda value: MOT_EMOJI[value])}'
+                    '<div class="row-label">👜 possible bags</div>'
+                    f'{_chips(row["item"], lambda value: bag_img(value, 18))}'
+                )
+                with column:
+                    st.markdown(
+                        f'<div class="card">{body}</div>',
+                        unsafe_allow_html=True,
+                    )
         st.caption(
             "Green = the solver proved this is the only possibility. "
             "Hover over icons to see their names."
         )
 
     st.markdown("#### 👉 Who stole the notebook? Make your accusation")
-    columns = st.columns(5)
-    for column, name in zip(columns, SUSPECTS):
-        with column:
-            st.markdown(
-                f'<div class="card">{char_img(name, 120)}'
-                f'<div class="nm">{name}</div></div>',
-                unsafe_allow_html=True,
-            )
-            st.button(
-                f"Accuse {name}",
-                key=f"acc_{name}",
-                on_click=act_accuse,
-                args=(name,),
-            )
+    for start in range(0, len(SUSPECTS), 3):
+        columns = st.columns(3)
+        for column, name in zip(columns, SUSPECTS[start : start + 3]):
+            with column:
+                st.markdown(
+                    f'<div class="card">{char_img(name, 120)}'
+                    f'<div class="nm">{name}</div></div>',
+                    unsafe_allow_html=True,
+                )
+                st.button(
+                    f"Accuse {name}",
+                    key=f"acc_{name}",
+                    on_click=act_accuse,
+                    args=(name,),
+                    use_container_width=True,
+                )
 
 
 def screen_end():
@@ -307,24 +314,25 @@ def screen_end():
     )
     st.write("")
     st.markdown("#### The full story")
-    columns = st.columns(5)
-    for column, name in zip(columns, SUSPECTS):
-        location, motive, bag = (
-            story[("loc", name)],
-            story[("mot", name)],
-            story[("item", name)],
-        )
-        border = "#ff5252" if name == culprit else None
-        tag = '<div class="status-ok">🚨 CULPRIT</div>' if name == culprit else ""
-        with column:
-            st.markdown(
-                f'<div class="card">{char_img(name, 110, border=border)}'
-                f'<div class="nm">{name}</div>{tag}'
-                f"<div>{LOC_EMOJI[location]} {location}</div>"
-                f"<div>{MOT_EMOJI[motive]} {motive}</div>"
-                f'<div>{bag_img(bag, 20)} {bag} bag</div></div>',
-                unsafe_allow_html=True,
+    for start in range(0, len(SUSPECTS), 3):
+        columns = st.columns(3)
+        for column, name in zip(columns, SUSPECTS[start : start + 3]):
+            location, motive, bag = (
+                story[("loc", name)],
+                story[("mot", name)],
+                story[("item", name)],
             )
+            border = "#ff5252" if name == culprit else None
+            tag = '<div class="status-ok">🚨 CULPRIT</div>' if name == culprit else ""
+            with column:
+                st.markdown(
+                    f'<div class="card">{char_img(name, 110, border=border)}'
+                    f'<div class="nm">{name}</div>{tag}'
+                    f"<div>{LOC_EMOJI[location]} {location}</div>"
+                    f"<div>{MOT_EMOJI[motive]} {motive}</div>"
+                    f'<div>{bag_img(bag, 20)} {bag} bag</div></div>',
+                    unsafe_allow_html=True,
+                )
     st.write("")
     with st.expander("Show all clues"):
         for index, (text, _) in enumerate(state.clues, 1):

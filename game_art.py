@@ -202,13 +202,13 @@ def char_img(name, size, gray=False, border=None):
         style += "filter:grayscale(1);opacity:.3;"
     if border:
         style += f"border:4px solid {border};"
-    return f'<img src="{uri}" style="{style}">'
+    return f'<img src="{uri}" alt="{name} portrait" style="{style}">'
 
 
 def bag_img(color, size=22):
     uri = user_image_uri(f"{color}_bag") or svg_uri(bag_svg(color))
     return (
-        f'<img src="{uri}" title="{color} bag" '
+        f'<img src="{uri}" alt="{color} bag" title="{color} bag" '
         f'style="width:{size}px;height:{size}px;vertical-align:middle;">'
     )
 

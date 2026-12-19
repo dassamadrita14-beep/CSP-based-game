@@ -8,10 +8,12 @@ CSS = """
 [data-testid="stMetricLabel"], [data-testid="stCheckbox"] {color: #ecebf5;}
 [data-testid="stSidebar"] {background: #101122;}
 [data-testid="stHeader"] {background: transparent;}
-.hero {text-align:center; padding: 30px 0 10px 0;}
-.magnifier {font-size: 90px; line-height: 1;}
-.game-title {font-family: Georgia, 'Times New Roman', serif; font-size: 64px; font-weight: 900;
-  letter-spacing: 6px; margin: 6px 0; color: #ffd166 !important; text-shadow: 0 4px 24px rgba(255,209,102,.45);}
+.hero {text-align:center; padding: 22px 0 10px 0; max-width: 920px; margin: 0 auto;}
+.eyebrow {color:#8fd3ff !important; font-size:12px; font-weight:800; letter-spacing:3px; margin-bottom:12px;}
+.magnifier {font-size: 72px; line-height: 1.1;}
+.game-title {font-family: Georgia, 'Times New Roman', serif; font-size: clamp(36px, 5vw, 56px); font-weight: 900;
+  letter-spacing: 3px; margin: 6px 0; color: #ffd166 !important; text-shadow: 0 4px 24px rgba(255,209,102,.45);
+  white-space:nowrap;}
 .tagline {font-size: 19px; color: #b8b6d6 !important; margin-bottom: 18px;}
 .h2 {font-family: Georgia, serif; font-size: 36px; color: #ffd166; text-align:center; margin: 6px 0 14px 0;}
 .card {background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 18px;
@@ -31,7 +33,7 @@ CSS = """
   margin: 3px 4px 3px 0; font-size: 14px; white-space: nowrap;}
 .legend {line-height: 2.0;}
 .clue {background: rgba(255,209,102,.10); border: 1px solid rgba(255,209,102,.35); border-radius: 12px;
-  padding: 10px 14px; margin-bottom: 8px; font-size: 18px;}
+  padding: 12px 14px; margin-bottom: 10px; font-size: 18px; line-height:1.5;}
 .clue.new {background: rgba(255,209,102,.24); border-color: #ffd166;}
 .clue .num {display:inline-block; width: 28px; height: 28px; line-height: 28px; text-align:center;
   background:#ffd166; color:#222; border-radius: 50%; font-weight: 800; margin-right: 10px; font-size: 15px;}
@@ -42,6 +44,24 @@ CSS = """
 .status-ok {color:#ff8a80; font-weight: 800;} .status-clear {color:#69f0ae; font-weight: 800;}
 .verdict {text-align:center; font-family: Georgia, serif; font-size: 48px; font-weight: 900; margin: 8px 0;}
 .win {color:#69f0ae;} .lose {color:#ff8a80;}
-div.stButton > button {border-radius: 12px; font-weight: 700;}
+[data-testid="stMetric"] {background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+  border-radius:14px; padding:12px 14px;}
+div.stButton > button {border-radius: 12px; font-weight: 700; min-height:44px;
+  white-space:normal; line-height:1.25; border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07); transition:all .18s ease;}
+div.stButton > button:hover {border-color:#ffd166; color:#ffd166;}
+div.stButton > button[kind="primary"],
+div.stButton > button[data-testid="stBaseButton-primary"] {
+  color:#1b1d2e; background:linear-gradient(135deg,#ffd166,#f4a261);
+  border:0; box-shadow:0 6px 20px rgba(255,209,102,.2);}
+@media (max-width: 640px) {
+  .hero {padding-top:12px;}
+  .eyebrow {letter-spacing:2px;}
+  .game-title {font-size:clamp(28px,9vw,42px); letter-spacing:1px; white-space:normal;}
+  .magnifier {font-size:58px;}
+  .tagline {font-size:16px;}
+  .story {font-size:16px; padding:14px 16px;}
+  .verdict {font-size:34px;}
+}
 </style>
 """
