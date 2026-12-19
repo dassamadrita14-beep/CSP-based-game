@@ -1,5 +1,7 @@
 # CSP-based-game
-An interactive AI-based game developed using Python and Constraint Satisfaction Problem (CSP) techniques as part of a B.Tech Computer Science Engineering project.
+
+An interactive mystery game developed in Python using Constraint Satisfaction
+Problem (CSP) techniques.
 
 ## Run
 
@@ -25,33 +27,27 @@ python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-Open http://localhost:8501 in your browser if Streamlit does not open it
-automatically. Reveal clues, open the deduction notebook, make an accusation,
-or start a new case. Leave the seed blank for a random puzzle, or enter an
-integer to replay a specific puzzle.
+The browser app opens at http://localhost:8501. It presents the story, suspects,
+clues, an optional CSP solver board, and an accusation screen.
 
 ## How to Play
 
-1. Start a new case. The game chooses a culprit and assigns every suspect a
-   location, motive, and bag.
-2. Read the clues displayed on the screen. Each clue provides a constraint
-   about the suspects, locations, motives, or bags.
-3. Use the deduction notebook to review what the revealed clues imply.
-   Not every clue reveals a complete answer directly.
-4. Reveal additional clues when needed. Revealing clues lowers the available
-   score, so aim to solve the case with as few clues as possible.
-5. Choose a culprit, location, motive, and bag, then make an accusation.
-   A wrong guess does not immediately end the case, but it reduces the score.
-6. Solve all parts correctly to complete the case. Use **New Case** to restart
-   with a random puzzle or enter a seed to replay a puzzle.
+1. Select **Start the game**, meet the suspects, and read the case story.
+2. Reveal clues and use them to work out who stole the notebook.
+3. Optionally ask the CSP solver to show which suspects and attributes remain
+   possible. Each solver-board request costs points. Hard mode disables it.
+4. Make an accusation. A wrong accusation costs points; three wrong attempts
+   end the case.
+5. Reveal the solution at the end, then choose **Play again** for another case.
 
 The implementation is split by responsibility:
 
-- `game_data.py` contains suspects and game categories.
-- `clues.py` defines clue constraints and random clue generation.
-- `csp_solver.py` implements the CSP solver and uniqueness check.
-- `puzzle.py` builds hidden stories and uniquely solvable clue sets.
-- `notebook.py` derives and displays deductions from revealed clues.
-- `game.py` contains the terminal game loop and presentation.
-- `csp_detective.py` parses CLI options and remains the supported entry point.
-- `streamlit_app.py` provides the interactive browser interface.
+- `game_data.py`, `clues.py`, `csp_solver.py`, and `puzzle.py` define the
+  suspects, constraints, solver, and unique puzzle generator.
+- `game_art.py` creates the character portraits, item icons, and location art.
+  Custom images can be placed in an `images/` folder beside the Python files.
+- `game_theme.py` contains the Streamlit styling.
+- `game_state.py` manages the web game's session and player actions.
+- `game_screens.py` renders each screen in the web game.
+- `streamlit_app.py` is the Streamlit entry point.
+- `game.py` and `csp_detective.py` provide the terminal game.
