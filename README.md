@@ -27,17 +27,25 @@ python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-The browser app opens at http://localhost:8501. It presents the story, suspects,
-clues, an optional CSP solver board, and an accusation screen.
+## Deploy to Streamlit Community Cloud
+
+1. Push the project to GitHub.
+2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io) with a
+   GitHub account that can access the repository.
+3. Create an app using repository
+   `dassamadrita14-beep/CSP-based-game`, branch `main`, and main file
+   `streamlit_app.py`.
+4. Deploy. Streamlit installs the app dependencies from `requirements.txt`.
 
 ## How to Play
 
 1. Select **Start the game**, meet the suspects, and read the case story.
 2. Reveal clues and use them to work out who stole the notebook.
 3. Optionally ask the CSP solver to show which suspects and attributes remain
-   possible. Each solver-board request costs points. Hard mode disables it.
-4. Make an accusation. A wrong accusation costs points; three wrong attempts
-   end the case.
+   possible. The first solver-board request costs 5 points; refreshing it after
+   revealing more clues costs another 5. Hard mode disables the solver board.
+4. Revealing a clue costs 10 points. A wrong accusation costs 20 points; three
+   wrong attempts end the case.
 5. Reveal the solution at the end, then choose **Play again** for another case.
 
 The implementation is split by responsibility:
